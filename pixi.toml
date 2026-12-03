@@ -4,7 +4,7 @@ channels = ["conda-forge", "bioconda"]
 description = "Task helpers and binary package dependencies for vcarg"
 name = "vcarg"
 platforms = ["linux-64"]
-version = "0.1.0"
+version = "0.1.1"
 
 [tasks]
 mockfai = "mkdir -p ref && echo 'LG1\t20551961\t5\t80\t81' > ref/M_aurantiacus_v1_splitline_ordered.fasta.fai"
@@ -128,6 +128,9 @@ numpy = ">=1.26.4,<2"
 [feature.tsinfer.pypi-dependencies]
 tsdate = ">=0.2.3, <0.3"
 
+[feature.mosdepth.dependencies]
+mosdepth = "*"
+
 [environments]
 snakemake = { features = ["snakemake"], solve-group = "default" }
 sratools = { features = ["sratools", "textutils"], solve-group = "default" }
@@ -136,6 +139,7 @@ full = { features = [
   "bwa",
   "fastdfe",
   "gatk4",
+  "mosdepth",
   "phasing",
   "snakemake",
   "sratools",

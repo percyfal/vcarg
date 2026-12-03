@@ -1,3 +1,8 @@
+rule all_sampleinfo:
+    input:
+        "sampleinfo.csv",
+
+
 rule download_sraruninfo:
     """Download sraruninfo for bioproject."""
     output:
@@ -22,12 +27,50 @@ rule download_sraruninfo:
         """
 
 
+rule storage_download_samplesheet:
+    """Download raw samplesheet"""
+    input:
+        storage.http(config.get("samplesheet", {}).get("url", [])),
+    output:
+        f"<resources>/storage/{config['samplesheet']['outfile']}",
+    conda:
+        "../envs/textutils.yaml"
+    benchmark:
+        "<benchmarks>/storage_download_samplesheet/<resources>/samplesheet.txt"
+    log:
+        "<logs>/storage_download_samplesheet/<resources>/samplesheet.log",
+    threads: 1
+
+
+rule curl_download_samplesheet:
+    """Download raw samplesheet using CURL"""
+    output:
+        f"<resources>/curl/{config['samplesheet']['outfile']}",
+    params:
+        url=config.get("samplesheet", {}).get("url", []),
+    conda:
+        "../envs/curl.yaml"
+    benchmark:
+        "<benchmarks>/curl_download_samplesheet/<resources>/samplesheet.benchmark.txt"
+    log:
+        "<logs>/curl_download_samplesheet/<resources>/samplesheet.log",
+    threads: 1
+    shell:
+        """
+        curl -L {params.url} -o {output} > {log} 2>&1
+        """
+
+
 rule make_samples_table:
     """Download sample information and create samples table"""
     output:
         csv="<resources>/samples.csv",
     input:
-        storage.http(config.get("samplesheet", {}).get("url", [])),
+        branch(
+            lookup("samplesheet/curl", within=config),
+            f"<resources>/curl/{config['samplesheet']['outfile']}",
+            f"<resources>/storage/{config['samplesheet']['outfile']}",
+        ),
     params:
         exe=config.get("samplesheet", {}).get("script", ""),
     conda:

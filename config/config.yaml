@@ -3,7 +3,9 @@ bioproject: PRJNA549183
 sraruninfo:
   filter: "librarystrategy=='WGS' and samplename!='Assembly Plant'"
 samplesheet:
+  curl: True
   url: https://doi.org/10.1371/journal.pbio.3000391.s003
+  outfile: sampleinfo.docx
   script: ../scripts/make_test_samplesheet.sh
 sampleinfo_script: ../scripts/make_test_sampleinfo.sh
 

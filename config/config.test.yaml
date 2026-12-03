@@ -3,8 +3,10 @@ sraruninfo:
   filter: "librarystrategy=='WGS' and samplename!='Assembly Plant'"
 species: Mimulus aurantiacus
 samplesheet:
+  curl: True
   url: https://doi.org/10.1371/journal.pbio.3000391.s003
   script: ../scripts/make_test_samplesheet.sh
+  outfile: sampleinfo.docx
 sampleinfo_script: ../scripts/make_test_sampleinfo.sh
 
 datasources:
