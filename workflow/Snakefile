@@ -12,8 +12,6 @@ project_dir = Path("work") / bioproject
 include: "rules/common.smk"
 
 intervals = group_intervals()
-if len(intervals) == 0:
-    raise ValueError("No intervals defined in the configuration file.")
 reference_basename = get_reference_basename()
 
 ##############################
@@ -60,17 +58,21 @@ ALL = {
 
 sampleinfo_file = Path("sampleinfo.csv")
 
-if not sampleinfo_file.exists():
-    logger.warning(f"Sampleinfo file {sampleinfo_file} does not exist.")
+if not sampleinfo_file.exists() or len(intervals) == 0:
+    if not sampleinfo_file.exists():
+        logger.warning(f"Sampleinfo file {sampleinfo_file} does not exist.")
+    if len(intervals) == 0:
+        logger.warning("No intervals found in config file.")
     logger.info("Rerun workflow once sampleinfo is generated.")
-    ALL = {"sampleinfo": str(sampleinfo_file), "index": os.path.join("ref", config["reference"] + ".fai")}
-
+    ALL = {
+        "sampleinfo": str(sampleinfo_file),
+        "index": f"<ref>/{config['reference']}.fai"
+    }
 
 
 rule all:
     input:
         **ALL,
-    default_target: True
 
 
 ##############################

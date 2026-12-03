@@ -1,3 +1,14 @@
+ALL_FASTQ = expand(
+    "<work>/fastq_fasterq_dump/{srrun}/{srrun}.fastq.gz",
+    srrun=sampleinfo["Run"].unique(),
+)
+
+
+rule all_fastq:
+    input:
+        ALL_FASTQ,
+
+
 rule sra_prefetch:
     """Prefetch sra record. Note that output name is determined by
     prefetch."""
@@ -13,7 +24,7 @@ rule sra_prefetch:
     threads: 1
     shell:
         """
-        prefetch {wildcards.srrun} -o {output.srrun} -p > {log} 2>&1
+        prefetch {wildcards.srrun} --output-directory $(dirname output.srrun) -p > {log} 2>&1
         """
 
 

@@ -65,6 +65,9 @@ properties:
     description: Samplesheet with metadata on samples
     type: object
     properties:
+      curl:
+        type: boolean
+        description: Use CURL for download of samplesheet info
       url:
         type: string
         format: uri
@@ -76,7 +79,10 @@ properties:
           Path to script for converting downloaded sample metadata to
           CSV output. Script must take the downloaded file as input
           argument.
-
+      outfile:
+        type: string
+        format: uri
+        description: Basename of downloaded samplesheet output file
   species:
     description: Species name
     type: string
