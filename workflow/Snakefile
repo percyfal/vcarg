@@ -1,5 +1,6 @@
 from pathlib import Path
 
+
 ##############################
 # Configuration
 ##############################
@@ -9,21 +10,24 @@ configfile: "config/config.yaml"
 bioproject = Path(config.get("bioproject", config.get("project", "UnknownProject")))
 project_dir = Path("work") / bioproject
 
+
 include: "rules/common.smk"
+
 
 intervals = group_intervals()
 reference_basename = get_reference_basename()
+
 
 ##############################
 # Path variables
 ##############################
 pathvars:
-    bioproject = str(bioproject),
-    ref = "ref",
-    resources = "resources",
-    results = "results",
-    scripts = "scripts",
-    work = "work",
+    bioproject=str(bioproject),
+    ref="ref",
+    resources="resources",
+    results="results",
+    scripts="scripts",
+    work="work",
 
 
 ##############################
@@ -36,11 +40,10 @@ try:
 except:
     pass
 
-chromosomes = sorted(list(
-    set([
-        iv.chrom for ivlist in intervals.values() for iv in ivlist
-    ])
-))
+chromosomes = sorted(
+    list(set([iv.chrom for ivlist in intervals.values() for iv in ivlist]))
+)
+
 
 # Wildcard constraints
 wildcard_constraints:
@@ -51,6 +54,7 @@ wildcard_constraints:
     ivl="(" + "|".join(intervals.keys()) + ")",
     mode="(.g|)",
     samplename="(" + "|".join(sampleinfo.SampleName.values) + ")",
+
 
 ALL = {
     "tsdate": expand("<results>/tsinfer/all.{chrom}.dated.trees", chrom=chromosomes),
@@ -66,7 +70,7 @@ if not sampleinfo_file.exists() or len(intervals) == 0:
     logger.info("Rerun workflow once sampleinfo is generated.")
     ALL = {
         "sampleinfo": str(sampleinfo_file),
-        "index": f"<ref>/{config['reference']}.fai"
+        "index": f"<ref>/{config['reference']}.fai",
     }
 
 
@@ -87,6 +91,7 @@ include: "rules/ref.smk"
 include: "rules/variation.smk"
 include: "rules/phasing.smk"
 include: "rules/tsinfer.smk"
+
 
 onstart:
     print("Starting workflow...")

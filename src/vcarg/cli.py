@@ -7,12 +7,8 @@ import subprocess
 
 import click
 
-
+from . import __version__, options
 from .env import Environment
-from . import options
-
-
-from . import __version__
 
 logger = logging.getLogger(__name__)
 
@@ -72,7 +68,9 @@ def cli(env):
 )
 @options.test_option()
 @click.argument("snakemake_args", nargs=-1, type=click.UNPROCESSED)
-@click.option("--snakefile", "-s", help="Path to Snakefile", type=click.Path(exists=True))
+@click.option(
+    "--snakefile", "-s", help="Path to Snakefile", type=click.Path(exists=True)
+)
 def run(test, snakemake_args, snakefile):
     """Run snakemake workflow"""
     click.echo("Running Snakemake workflow")
