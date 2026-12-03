@@ -5,7 +5,6 @@ import numpy as np
 from snakemake.utils import validate
 from snakemake.logging import logger
 
-
 # Validate config
 validate(config, schema="../schemas/config.schema.yaml")
 

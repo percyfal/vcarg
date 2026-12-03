@@ -1,17 +1,17 @@
 rule bcftools_view_biallelic_variant_sites:
     """Generate biallelic variants only output file"""
-    output:
-        vcf="<results>/biallelic-{callmode}/{callset}.vcf.gz",
-        csi="<results>/biallelic-{callmode}/{callset}.vcf.gz.csi",
     input:
         vcf="<results>/gatk-gather-vcfs-{callmode}/{callset}.vcf.gz",
         tbi="<results>/gatk-gather-vcfs-{callmode}/{callset}.vcf.gz.tbi",
-    conda:
-        "../envs/variation.yaml"
-    benchmark:
-        "<benchmarks>/bcftools_view_variant_sites/<results>/biallelic-{callmode}/{callset}.vcf.gz.benchmark.txt"
+    output:
+        vcf="<results>/biallelic-{callmode}/{callset}.vcf.gz",
+        csi="<results>/biallelic-{callmode}/{callset}.vcf.gz.csi",
     log:
         "<logs>/bcftools_view_variant_sites/<results>/biallelic-{callmode}/{callset}.vcf.gz.log",
+    benchmark:
+        "<benchmarks>/bcftools_view_variant_sites/<results>/biallelic-{callmode}/{callset}.vcf.gz.benchmark.txt"
+    conda:
+        "../envs/variation.yaml"
     threads: 1
     shell:
         """

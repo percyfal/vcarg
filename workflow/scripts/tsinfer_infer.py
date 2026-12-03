@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Tree sequence inference with tsinfer"""
 
-from snakemake.script import snakemake
-
 import logging
 import random
 
 import tsinfer  # pylint: disable=import-error
 import zarr  # pylint: disable=import-error
+from snakemake.script import snakemake
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

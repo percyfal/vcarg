@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Ancestral allele annotation with fastDFE"""
 
-import random
 import logging
+import random
 
 import fastdfe as fd
 from snakemake.script import snakemake
 from snakemake.shell import shell
-
 
 logger = logging.getLogger(__name__)
 
