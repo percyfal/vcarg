@@ -19,12 +19,14 @@ rule sra_prefetch:
     benchmark:
         "benchmarks/<work>/sra_prefetch/sra/{srrun}.benchmark.txt"
     priority: 0
+    params:
+        outdir=subpath(subpath(output.srrun, parent=True), parent=True),
     conda:
         "../envs/sratools.yaml"
     threads: 1
     shell:
         """
-        prefetch {wildcards.srrun} --output-directory $(dirname output.srrun) -p >{log} 2>&1
+        prefetch {wildcards.srrun} --output-directory {params.outdir} -p >{log} 2>&1
         """
 
 
